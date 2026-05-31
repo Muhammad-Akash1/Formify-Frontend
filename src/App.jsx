@@ -12,6 +12,8 @@ import FeedbackCont from './components/FeedbackCont.jsx';
 import RepCount from './components/RepCount.jsx';
 import Register from './components/Register.jsx';
 import Login from './components/Login.jsx';
+import LandingPage from './pages/LandingPage.jsx';
+import { Outlet } from 'react-router-dom';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -30,19 +32,10 @@ function App() {
   return (
     <>
     <Header />
-    {/* <Main /> */}
-    {/* <SelectExerciseCont />
-    <WebcamFeed /> */}
-    {/* <Container>
-      <SelectExerciseCont />
-      <WebcamFeed />
-    </Container>
-    <RepCount />
-    <FeedbackCont />
-    <Footer /> */}
-    {/* <Register /> */}
-    <Login />
-
+    <main>
+      <Outlet />
+      </main>
+    <Footer />
     </>
   )
 }

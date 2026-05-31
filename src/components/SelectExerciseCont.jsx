@@ -1,12 +1,14 @@
 import React from 'react'
 import { useDispatch } from 'react-redux';
 import { selectedExercise } from '../store/exerciseSelect';
+import { setFeedback } from '../store/feedback';
 
 function SelectExerciseCont() {
   const dispatch = useDispatch();
 
   const handleExerciseSelect = (exercise) => {
     // console.log("Exercise: ", exercise);
+    dispatch(setFeedback(`✅ ${exercise} selected, start exercising!`));
     dispatch(selectedExercise(exercise));
   }
 

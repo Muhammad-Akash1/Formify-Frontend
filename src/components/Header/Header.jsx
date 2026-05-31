@@ -1,9 +1,11 @@
 import React from "react";
 import { useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import LogoutBtn from "./LogoutBtn.jsx";
 
 function Header() {
   const authStatus = useSelector((state) => state.auth.status);
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const navItems = [
     {
@@ -50,11 +52,11 @@ function Header() {
                     className="text-slate-300 hover:text-emerald-400 font-semibold transition-colors"
                   >
                     {item.name === "Login" ? (
-                      <button className="px-6 py-2 mx-2 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-lg font-bold transition-all">
+                      <button className="px-6 py-2 mx-2 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-lg font-bold transition-all" onClick={() => navigate(item.slug)}>
                         {item.name}
                       </button>
                     ) : (
-                      <button className="inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full">
+                      <button className="inline-block px-6 py-2 duration-200 text-slate-300 hover:text-emerald-400 font-semibold transition-colors" onClick={() => navigate(item.slug)}>
                         {item.name}
                       </button>
                     )}

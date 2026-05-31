@@ -1,7 +1,38 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Input from './Input'
+import { Link, useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux';
+import { useForm } from 'react-hook-form';
+import axios from "axios";
+import { login } from '../store/authSlice';
+
+// j12345@gmail.com
+// 12345678
 
 function Login() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const {register, handleSubmit} = useForm();
+
+  const loginFunc = async (data) => {
+    try {
+      const response = await axios.post('http://localhost:8000/api/v1/users/login', {
+          email: data.email,
+          password: data.password,
+        }, {
+        withCredentials: true, 
+      });
+      dispatch(login(response.data.data));
+      console.log("LoggedIn");
+        navigate("/");
+    } catch (error) {
+      console.log(error.response.data.message);
+      setError(error.response.data.message);
+    }
+      
+  }
+
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950 flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-md">
@@ -18,30 +49,30 @@ function Login() {
 
         {/* Login Card */}
         <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-emerald-900/30 p-6 md:p-8 shadow-2xl">
-          <h2 className="text-2xl font-bold text-white mb-6">Sign In</h2>
+          <h2 className="text-2xl font-bold text-white mb-6 text-center">Login</h2>
 
-          
+          {error && <p className="text-red-600 mt-8 text-center">Email or password is not correct.</p>}
 
           {/* Login Form */}
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSubmit(loginFunc)} >
             {/* Email Field */}
             <div>
-              <Input label={"Email Address"} type={"email"} id={"email"} name={"email"} placeholder={"your.email@gmail.com"} />
+              <Input label={"Email Address"} type={"email"} id={"email"} name={"email"} placeholder={"your.email@gmail.com"} {...register("email", {required: true})} />
             </div>
 
             {/* Password Field */}
             <div>
-              <Input label={"Password"} type={"password"} id={"password"} name={"password"} placeholder={"Create a strong password"} />
+              <Input label={"Password"} type={"password"} id={"password"} name={"password"} placeholder={"Create a strong password"} {...register("password", {required: true})} />
             </div>
 
             {/* Forgot Password Link */}
             <div className="flex justify-end">
-              {/* <Link
+              <Link
                 to="/forgot-password"
                 className="text-sm text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
               >
                 Forgot Password?
-              </Link> */}
+              </Link>
             </div>
 
             {/* Submit Button */}
@@ -50,15 +81,7 @@ function Login() {
           
               className="w-full py-3.5 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 disabled:from-slate-700 disabled:to-slate-700 text-slate-950 disabled:text-slate-500 font-black text-lg rounded-xl transition-all shadow-lg shadow-emerald-500/30 disabled:shadow-none flex items-center justify-center"
             >
-              (
-                <>
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-slate-950" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Signing In...
-                </>
-              ) 
+              Login
             </button>
           </form>
 
@@ -72,30 +95,23 @@ function Login() {
             </div>
           </div>
 
-          {/* Demo Login Button */}
-          <button
-            type="button"
           
-            className="w-full py-3 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold rounded-xl transition-all border border-slate-700"
-          >
-            Try Demo Login
-          </button>
 
           {/* Sign Up Link */}
           <p className="mt-6 text-center text-slate-400">
             Don't have an account?{' '}
-            {/* <Link
+            <Link
               to="/signup"
               className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
             >
               Sign Up
-            </Link> */}
+            </Link>
           </p>
         </div>
 
         {/* Back to Home */}
         <div className="mt-6 text-center">
-          {/* <Link
+          <Link
             to="/"
             className="inline-flex items-center text-slate-400 hover:text-emerald-400 font-semibold transition-colors"
           >
@@ -103,13 +119,13 @@ function Login() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back to Home
-          </Link> */}
+          </Link>
         </div>
 
         {/* Footer */}
-        <p className="mt-8 text-center text-slate-500 text-sm">
+        {/* <p className="mt-8 text-center text-slate-500 text-sm">
           © 2024 Formify. Your AI-powered Workout Buddy
-        </p>
+        </p> */}
       </div>
     </div>
   )
