@@ -4,7 +4,7 @@ import axios from 'axios';
 
 function WorkoutPlanCard({ 
   id,
-  _id, // MongoDB unique identifier string
+  _id, 
   name, 
   planName,
   description, 
@@ -21,18 +21,11 @@ function WorkoutPlanCard({
   const navigate = useNavigate();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  
-  // Self-contained visibility state: Removes custom cards from view after dynamic DB drops
   const [isVisible, setIsVisible] = useState(true);
-
-  // Normalize ID targeting since backend MongoDB uses _id and local config uses id
   const planId = _id || id;
-  // Dynamic header text evaluation
   const structuralName = name || planName;
-  // If the plan has no pre-seeded benefits array, treat it as a user-made Custom Plan
   const isCustomPlan = !benefits || benefits.length === 0;
 
-  // Exercise icon mapping
   const getExerciseIcon = (exerciseName) => {
     const icons = {
       'push-ups': '💪',
@@ -61,14 +54,12 @@ function WorkoutPlanCard({
     });
   };
 
-  // Triggered for Custom Plans only
   const handleEditPlan = () => {
     navigate(`/edit-plan/${planId}`, { 
       state: { id: planId, name: structuralName, description, duration, exercises, calories, targetAreas } 
     });
   };
 
-  // Integration of real Backend Axios DELETE configuration strictly for Custom Plans
   const handleDeletePlanPipeline = async () => {
     if (!window.confirm(`Are you completely sure you want to remove "${structuralName}"?`)) {
       return;
@@ -94,7 +85,6 @@ function WorkoutPlanCard({
     }
   };
 
-  // Short-circuit return: If a custom plan was deleted, remove it from rendering logic
   if (!isVisible) {
     return null;
   }
@@ -105,15 +95,12 @@ function WorkoutPlanCard({
         ? 'border-emerald-500 shadow-lg shadow-emerald-500/20' 
         : 'border-emerald-900/30'
     }`}>
-      {/* Card Body */}
       <div className="p-6">
-        
-        {/* Header Badging */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2.5 mb-2">
               <h3 className="text-2xl font-black text-white">{structuralName}</h3>
-              
+
               {isActive && (
                 <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full border border-emerald-500/30 tracking-wider">
                   ACTIVE
@@ -134,7 +121,6 @@ function WorkoutPlanCard({
           </div>
         </div>
 
-        {/* Core Stats Matrix Display */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
           <div className="px-3 py-2 rounded-lg bg-slate-800/50 border border-slate-700">
             <p className="text-xs font-semibold text-slate-400 mb-0.5">Duration</p>
@@ -151,12 +137,9 @@ function WorkoutPlanCard({
             <p className="font-bold text-white">{calories}</p>
           </div>
         </div>
-
-        {/* Expandable Module Lists */}
         <div className="space-y-3">
           {isExpanded && (
             <div className="space-y-3 animate-fadeIn">
-              
               {/* Exercises Dropdown layout */}
               {exercises && exercises.length > 0 && (
                 <div className="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
@@ -189,7 +172,6 @@ function WorkoutPlanCard({
                   </div>
                 </div>
               )}
-
               {/* Benefits Section */}
               {benefits && benefits.length > 0 && (
                 <div className="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
@@ -209,11 +191,7 @@ function WorkoutPlanCard({
             </div>
           )}
         </div>
-
-        {/* Primary Interactive Interface Layout Button controls */}
         <div className="flex flex-col gap-3 mt-4">
-          
-          {/* Row 1: Shared Core Operational Row */}
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
@@ -238,8 +216,6 @@ function WorkoutPlanCard({
               Start Workout
             </button>
           </div>
-
-          {/* ✅ Row 2: Administration Modification Section (Exclusively available on Custom Plans) */}
           {isCustomPlan && (
             <div className="flex gap-3 border-t border-slate-800/80 pt-3 mt-1 animate-fadeIn">
               <button

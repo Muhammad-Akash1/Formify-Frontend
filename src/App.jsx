@@ -4,7 +4,6 @@ import { login, logout } from "./store/authSlice.js";
 import './App.css'
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
-import Main from './components/Main.jsx';
 import SelectExerciseCont from './components/SelectExerciseCont.jsx';
 import WebcamFeed from './components/WebcamFeed.jsx';
 import Container from './components/Container.jsx';
@@ -18,17 +17,6 @@ import { Outlet } from 'react-router-dom';
 function App() {
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
-
-  // useEffect(() => {
-  //   async function fetchData() {
-  //     const api = await fetch("http://localhost:8000/api/v1/users/get-current-user");
-  //     console.log(api);
-  //   }
-  //   fetchData();
-  // }, []);
-
-
-
   return (
     <>
     <Header />
@@ -41,6 +29,3 @@ function App() {
 }
 
 export default App
-
-
-// Can make leftComp and rightComp in place of Main and WebcamFeed. It will be better.

@@ -7,22 +7,18 @@ const EditPlanPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // 1. Form States
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [duration, setDuration] = useState(30);
   const [calories, setCalories] = useState(200);
   const [exercises, setExercises] = useState([]);
-  
-  // 2. UI Status States
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
 
-  // 3. Fetch/Hydrate Data
   useEffect(() => {
     const fetchPlanData = async () => {
-      // Scenario A: Data passed via Link state (Instant load)
       if (location.state) {
         const { name, description, duration, calories, exercises } = location.state;
         setName(name || '');
@@ -32,7 +28,6 @@ const EditPlanPage = () => {
         setExercises(exercises ? [...exercises] : []);
         setIsLoading(false);
       } 
-      // Scenario B: User refreshed the page (Fetch from API)
       else {
         try {
           const response = await axios.get(`http://localhost:8000/api/v1/users/all-plans`, { withCredentials: true });
@@ -58,8 +53,6 @@ const EditPlanPage = () => {
 
     fetchPlanData();
   }, [id, location.state]);
-
-  // ✅ SYSTEM CALCULATION ENGINE: Fires anytime the exercise array shifts or updates internally
   useEffect(() => {
     if (!exercises || exercises.length === 0) {
       setDuration(0);
@@ -74,24 +67,16 @@ const EditPlanPage = () => {
       const sets = Number(ex.sets) || 0;
       const reps = Number(ex.reps) || 0;
       const restSeconds = Number(ex.rest) || 0;
-
-      // ⏱️ Dynamic Duration Rule: Assume 4 seconds per rep + set rest periods
       const repTimeSeconds = reps * 4;
       const totalSetTimeSeconds = repTimeSeconds + restSeconds;
       const totalExerciseSeconds = totalSetTimeSeconds * sets;
-      
       totalDurationMinutes += totalExerciseSeconds / 60;
-
-      // 🔥 Dynamic Calorie Rule: Estimate roughly 0.15 calories per executed movement rep
       totalCaloriesBurned += (sets * reps) * 0.15;
     });
-
-    // Ensure realistic baseline ceilings and clean absolute integer output formatting
     setDuration(Math.max(5, Math.round(totalDurationMinutes)));
     setCalories(Math.max(35, Math.round(totalCaloriesBurned)));
   }, [exercises]);
 
-  // 4. Input Handlers
   const handleExerciseChange = (index, field, value) => {
     setExercises(prev => {
       const updated = [...prev];
@@ -115,7 +100,6 @@ const EditPlanPage = () => {
     setExercises(prev => prev.filter((_, i) => i !== index));
   };
 
-  // 5. Submit to Backend API
   const handleSavePlan = async (e) => {
     e.preventDefault();
     setIsSaving(true);
@@ -183,8 +167,6 @@ const EditPlanPage = () => {
         )}
 
         <form onSubmit={handleSavePlan} className="space-y-6">
-          
-          {/* Section 1: Header Info */}
           <div className="bg-slate-900/60 backdrop-blur-md p-6 rounded-2xl border border-emerald-900/30 space-y-4">
             <div>
               <label className="block text-[10px] font-black text-slate-500 uppercase mb-1.5">Plan Title</label>
@@ -206,8 +188,6 @@ const EditPlanPage = () => {
                 required
               />
             </div>
-            
-            {/* Displaying System Generated Automatic Stats inside Non-editable Status Indicators */}
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-[10px] font-black text-slate-500 uppercase mb-1.5">Duration (Auto Calc)</label>
@@ -225,8 +205,6 @@ const EditPlanPage = () => {
               </div>
             </div> 
           </div>
-
-          {/* Section 2: Exercises Matrix */}
           <div className="bg-slate-900/60 backdrop-blur-md p-6 rounded-2xl border border-emerald-900/30">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-emerald-400 font-black text-sm tracking-widest uppercase">Exercise Sequence</h2>
@@ -270,8 +248,6 @@ const EditPlanPage = () => {
               ))}
             </div>
           </div>
-
-          {/* Action Footer */}
           <div className="flex gap-4">
             <button 
               type="button" 

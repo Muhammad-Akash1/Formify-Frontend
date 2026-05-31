@@ -13,9 +13,7 @@ function LogoutBtn() {
       const response = await axios.post("http://localhost:8000/api/v1/users/logout", {}, {
         withCredentials: true
       });
-      // console.log(response);
       dispatch(logout());
-      // navigate("/");
     } catch (error) {
       console.log("error : ", error);
     }

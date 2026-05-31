@@ -7,7 +7,6 @@ function SelectExerciseCont() {
   const dispatch = useDispatch();
 
   const handleExerciseSelect = (exercise) => {
-    // console.log("Exercise: ", exercise);
     dispatch(setFeedback(`✅ ${exercise} selected, start exercising!`));
     dispatch(selectedExercise(exercise));
   }
@@ -30,7 +29,6 @@ function SelectExerciseCont() {
                   <button
                     key={exercise.id}
                     onClick={() => handleExerciseSelect(exercise.name)}
-                    // disabled={isWorkoutActive}
                     className={`w-full p-4 rounded-xl font-bold text-left transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-emerald-400 `}
                   >
                     <span className="text-2xl mr-3">{exercise.icon}</span>

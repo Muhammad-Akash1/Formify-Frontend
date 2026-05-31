@@ -60,7 +60,6 @@ function Header() {
                         {item.name}
                       </button>
                     )}
-                    {/* <button  className='inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'>{item.name}</button> */}
                   </li>
                 ) : null,
               )}
@@ -70,30 +69,6 @@ function Header() {
                 </li>
               )}
             </ul>
-            {/* <a href="#dashboard" className="text-slate-300 hover:text-emerald-400 font-semibold transition-colors">
-                Dashboard
-              </a>
-              <a href="#plans" className="text-slate-300 hover:text-emerald-400 font-semibold transition-colors">
-                Workout Plans
-              </a>
-              <a href="#history" className="text-slate-300 hover:text-emerald-400 font-semibold transition-colors">
-                History
-              </a> */}
-            {/* {user ? (
-                <button
-                  onClick={() => setUser(null)}
-                  className="px-6 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-lg font-bold transition-all"
-                >
-                  Logout
-                </button>
-              ) : (
-                <button
-                  onClick={() => setUser({ name: 'Demo User' })}
-                  className="px-6 py-2 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 rounded-lg font-bold transition-all shadow-lg shadow-emerald-500/30"
-                >
-                  Sign In
-                </button>
-              )} */}
           </nav>
         </div>
       </div>
@@ -102,5 +77,3 @@ function Header() {
 }
 
 export default Header;
-
-// onClick={() => navigate(item.slug)}

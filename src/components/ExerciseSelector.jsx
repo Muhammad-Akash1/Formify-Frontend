@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesChange }) => {
   const [showExercisePicker, setShowExercisePicker] = useState(false);
 
-  // Exercise icon mapping
   const getExerciseIcon = (exerciseName) => {
     const icons = {
       'push-ups': '💪',
@@ -59,7 +58,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
 
   return (
     <div className="space-y-4">
-      {/* Add Exercise Button */}
       <button
         type="button"
         onClick={() => setShowExercisePicker(true)}
@@ -71,7 +69,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
         Add Exercise
       </button>
 
-      {/* Exercise Picker Modal */}
       {showExercisePicker && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-slate-900 rounded-2xl border border-emerald-900/30 max-w-md w-full max-h-[80vh] overflow-hidden flex flex-col">
@@ -114,7 +111,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
         </div>
       )}
 
-      {/* Selected Exercises List */}
       {selectedExercises.length > 0 && (
         <div className="space-y-3">
           {selectedExercises.map((exercise, index) => (
@@ -123,16 +119,13 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
               className="bg-slate-950/50 rounded-xl p-4 border border-slate-800"
             >
               <div className="flex items-start gap-4">
-                {/* Exercise Info */}
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-2xl">{getExerciseIcon(exercise.name)}</span>
                     <h4 className="font-bold text-white">{exercise.name}</h4>
                   </div>
 
-                  {/* Exercise Configuration */}
                   <div className="grid grid-cols-3 gap-3">
-                    {/* Sets */}
                     <div>
                       <label className="block text-xs text-slate-400 mb-1 font-semibold">
                         Sets
@@ -147,7 +140,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
                       />
                     </div>
 
-                    {/* Reps */}
                     <div>
                       <label className="block text-xs text-slate-400 mb-1 font-semibold">
                         Reps
@@ -162,7 +154,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
                       />
                     </div>
 
-                    {/* Rest */}
                     <div>
                       <label className="block text-xs text-slate-400 mb-1 font-semibold">
                         Rest (s)
@@ -179,15 +170,12 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
                     </div>
                   </div>
 
-                  {/* Total Reps Info */}
                   <p className="text-xs text-slate-500 mt-2">
                     Total: {exercise.sets * exercise.reps} reps
                   </p>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="flex flex-col gap-1">
-                  {/* Move Up */}
                   <button
                     type="button"
                     onClick={() => handleMoveUp(index)}
@@ -199,8 +187,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                     </svg>
                   </button>
-
-                  {/* Move Down */}
                   <button
                     type="button"
                     onClick={() => handleMoveDown(index)}
@@ -212,8 +198,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-
-                  {/* Remove */}
                   <button
                     type="button"
                     onClick={() => handleRemoveExercise(exercise.id)}
@@ -230,8 +214,6 @@ const ExerciseSelector = ({ availableExercises, selectedExercises, onExercisesCh
           ))}
         </div>
       )}
-
-      {/* Empty State */}
       {selectedExercises.length === 0 && (
         <div className="bg-slate-950/50 rounded-xl p-8 border border-slate-800 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-800 rounded-full mb-4">

@@ -14,7 +14,6 @@ function Register() {
 
   const create = async (data) => {
     setError("");
-    // console.log(data);
     try {
       const response = await axios.post(
         "http://localhost:8000/api/v1/users/register",
@@ -28,34 +27,17 @@ function Register() {
       setResponse(response.data.message);
       console.log(response);
       navigate("/login");
-      // if(response) {
-      //   const userData = await axios.get('http://localhost:8000/api/v1/users/get-current-user');
-      //   console.log(userData);
-      //   if(userData) {
-
-      //   }
-      // }
     } catch (error) {
-      // catch (error) {
-      //   console.log(error);
-      //   setError(error.message);}
       console.log("Full Axios Error Object:", error);
-
-      // 1. Check if the server responded with an error payload (4xx, 5xx)
       if (error.response && error.response.data) {
-        /* Depending on how your standard ApiError class structures JSON payloads, 
-      the message is usually located directly at error.response.data.message
-    */
         const backendMessage =
           error.response.data.message || "An unexpected error occurred.";
         setError(backendMessage);
       } else if (error.request) {
-        // 2. The request was made but no response was received (Server is down / CORS error)
         setError(
           "Network connection timeout. Please check if your backend server is running.",
         );
       } else {
-        // 3. Something else happened setting up the request
         setError(error.message);
       }
     }
@@ -64,7 +46,6 @@ function Register() {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950 flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-md">
-        {/* Logo and Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-emerald-400 to-teal-500 rounded-2xl mb-4">
             <span className="text-4xl">💪</span>
@@ -76,21 +57,15 @@ function Register() {
             Start your fitness journey today
           </p>
         </div>
-
-        {/* Signup Card */}
         <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-emerald-900/30 p-6 md:p-8 shadow-2xl">
           <h2 className="text-2xl font-bold text-white mb-6 text-center">
             Create Account
           </h2>
-
           {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
           {!error && response && (
             <p className="text-green-600 mt-8 text-center">{response}</p>
           )}
-
-          {/* Signup Form */}
           <form className="space-y-5" onSubmit={handleSubmit(create)}>
-            {/* Name Field */}
             <div>
               <Input
                 label={"Full Name"}
@@ -101,8 +76,6 @@ function Register() {
                 {...register("name", { required: true })}
               />
             </div>
-
-            {/* Email Field */}
             <div>
               <Input
                 label={"Email Address"}
@@ -113,8 +86,6 @@ function Register() {
                 {...register("email", { required: true })}
               />
             </div>
-
-            {/* Password Field */}
             <div>
               <Input
                 label={"Password"}
@@ -125,8 +96,6 @@ function Register() {
                 {...register("password", { required: true })}
               />
             </div>
-
-            {/* Confirm Password Field */}
             <div>
               <Input
                 label={"Confirm Password"}
@@ -137,8 +106,6 @@ function Register() {
                 {...register("confirmPassword", { required: true })}
               />
             </div>
-
-            {/* Submit Button */}
             <button
               type="submit"
               className="w-full py-3.5 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 disabled:from-slate-700 disabled:to-slate-700 text-slate-950 disabled:text-slate-500 font-black text-lg rounded-xl transition-all shadow-lg shadow-emerald-500/30 disabled:shadow-none flex items-center justify-center"
@@ -146,8 +113,6 @@ function Register() {
               Register
             </button>
           </form>
-
-          {/* Sign In Link */}
           <p className="mt-6 text-center text-slate-400">
             Already have an account?{' '}
             <Link
@@ -158,8 +123,6 @@ function Register() {
             </Link>
           </p>
         </div>
-
-        {/* Back to Home */}
         <div className="mt-6 text-center">
           <Link
             to="/"
@@ -171,11 +134,6 @@ function Register() {
             Back to Home
           </Link>
         </div>
-
-        {/* Footer */}
-        {/* <p className="mt-8 text-center text-slate-500 text-sm">
-          © 2024 Formify. Your AI-powered Workout Buddy
-        </p> */}
       </div>
     </div>
   );
